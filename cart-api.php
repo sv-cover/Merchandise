@@ -1,0 +1,66 @@
+<?php
+
+session_start();
+
+require 'include/init.php';
+require 'include/cart.php';
+
+class FormException extends Exception
+{
+	public $fields;
+
+	public function __construct($message, array $fields)
+	{
+		parent::__construct($message);
+
+		$this->fields = $fields;
+	}
+}
+
+function array_get(array $fields, array $data)
+{
+	$subset = array();
+
+	foreach ($fields as $field)
+		$subset[$field] = $_POST[$field];
+
+	return $subset;
+}
+
+function run()
+{
+	$action = isset($_GET['action']) ? $_GET['action'] : '';
+
+	$result = array();
+
+	switch ($action)
+	{
+		case 'add':
+			add_to_cart($_POST['product'], !empty($_POST['options']) ? $_POST['options'] : array());
+			break;
+			
+		case 'remove':
+			remove_from_cart($_POST['item']);
+			break;
+
+		case 'order':
+			$fields = array('name', 'address', 'postal_code', 'place', 'email_address', 'bank_account', 'agree');
+			order_cart(array_get($fields, $_POST));
+			break;
+
+		default:
+			$result = array('cart' => get_cart());
+	}
+
+	return array_merge(array('cart_item_count' => count(get_cart())), $result);
+}
+
+try {
+	echo json_encode(array_merge(array('error' => false), run()));
+}
+catch (FormException $e) {
+	echo json_encode(array('error' => true, 'message' => $e->getMessage(), 'fields' => $e->fields));
+}
+catch (Exception $e) {
+	echo json_encode(array('error' => true, 'message' => $e->getMessage()));
+}

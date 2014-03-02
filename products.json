@@ -1,0 +1,130 @@
+{
+	"cover-boxer": {
+		"title": "Cover boxer",
+		"description": "Dit item heeft weinig reclame nodig, de hipheid spettert er vanaf! Het is de net nieuwe merchandise van Cover. Wie wil nu niet zijn eigen Cover boxer?",
+		"image": "boxer.jpg",
+		"price": 9.00,
+		"details": {
+			"Delivery": "Approx. 10 days after ordering.",
+			"Color": "Black",
+			"Print": "Printed, red, on front like in the photo.",
+			"Note!": "The sizes are on the small side. Order one or two sizes larger than you would normally order."
+		},
+		"options": {
+			"sex": {
+				"label": "Sex",
+				"values": {
+					"m": {"label": "Male"},
+					"f": {"label": "Female"}
+				}
+			},
+			"size": {
+				"label": "Size",
+				"values": {
+					"s": {"label": "S"},
+					"m": {"label": "M"},
+					"l": {"label": "L"},
+					"xl": {"label": "XL"},
+					"xxl": {
+						"label": "XXL",
+						"restrictions": [
+							["sex", "=", "m"]
+						]
+					}
+				}
+			}
+		}
+	},
+	"cover-joggingbroek": {
+		"title": "Cover joggingbroek",
+		"description": "In stijl sporten in je sportschool, of misschien wel samen met de Conditie bij de Batavierenrace? Relaxed rondlopen op het Cover Introkamp, of misschien wel op een brakke ochtend na een avond stappen met de Actie? Wie wil dat nou niet!",
+		"image": "joggingbroek.jpg",
+		"price": 20.00,
+		"details": {
+			"Levertijd": "ongeveer 10 werkdagen na bestelling",
+			"Color": "Black",
+			"Print": "Printed, white on the side."
+		},
+		"options": {
+			"sex": {
+				"label": "Sex",
+				"values": {
+					"m": {"label": "Male"},
+					"f": {"label": "Female"}
+				}
+			},
+			"size": {
+				"label": "Size",
+				"values": {
+					"s": {"label": "S"},
+					"m": {"label": "M"},
+					"l": {"label": "L"},
+					"xl": {"label": "XL"},
+					"xxl": {"label": "XXL"}
+				}
+			}
+		}
+	},
+	"cover-vest": {
+		"title": "Cover vest",
+		"description": "Als je bij een filmavond of collegezaal binnenwandelt valt al snel op hoe sterk de kleur rood aanwezig is. Dit komt natuurlijk door de mooie Covervesten en iedereen kan hier zijn steente aan bijdragen!",
+		"image": "vest.jpg",
+		"price": 37.00,
+		"details": {
+			"Delivery": "Approx. 10 days after ordering.",
+			"Color": "Dark red",
+			"Print": "Printed, red, white on chest and back."
+		},
+		"options": {
+			"sex": {
+				"label": "Sex",
+				"values": {
+					"m": {"label": "Male"},
+					"f": {"label": "Female"}
+				}
+			},
+			"size": {
+				"label": "Size",
+				"values": {
+					"xs": {
+						"label": "XS",
+						"restrictions": [
+							["sex", "=", "l"]
+						]
+					},
+					"s": {"label": "S"},
+					"m": {"label": "M"},
+					"l": {"label": "L"},
+					"xl": {
+						"label": "XL",
+						"restrictions": [
+							["sex", "=", "m"]
+						]
+					}
+				}
+			}
+		}
+	},
+	"cover-scarf": {
+		"title": "Cover scarf (limited)",
+		"description": "De Coversjaal is speciaal voor de barre winter. Het gaat om een beperkte oplage, dus wees er snel bij!",
+		"image": "sjaal.jpg",
+		"price": 11.00,
+		"details": {
+			"Delivery": "Can be directly obtained from the Coverkamer.",
+			"Color": "Red",
+			"Print": "Stiched, white on the end."
+		}
+	},
+	"cover-mug": {
+		"title": "Cover mug (limited)",
+		"description": "De Covermok is ideaal voor de barre winter, lekker voor chocolademelk, koffie en andere 'hot beverages'. Het gaat om een beperkte oplage, dus wees er snel bij!",
+		"image": "mok.png",
+		"price": 3.50,
+		"details": {
+			"Delivery": "Can be directly obtained from the Coverkamer.",
+			"Color": "Black with red",
+			"Print": "Red"
+		}
+	}
+}

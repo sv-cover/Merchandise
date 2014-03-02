@@ -1,0 +1,105 @@
+html, body {
+	font: 16px/24px sans-serif;
+	margin: 0;
+	padding: 0;
+	height: 100%;
+	position: relative;
+}
+
+.website-header {
+	background: #C60C30;
+	color: white;
+	font-size: 32px;
+	line-height: 96px;
+	padding: 0 1em;
+}
+
+.website-header .logo {
+	width: 200px;
+	height: 65px;
+	vertical-align: middle;
+	margin-right: 1em;
+}
+
+.website-header h1 {
+	display: inline;
+	font-size: 1em;
+}
+
+.website-header a {
+	color: white;
+}
+
+.website-content {
+	padding: 0 2em 2em 2em;
+}
+
+.website-content:after {
+	display: block;
+	content: '';
+	clear: both;
+}
+
+.website-footer {
+	display: block;
+	clear: both;
+	text-align: center;
+}
+
+.website-header .cart {
+	float: right;
+	font-size: 24px;
+}
+
+.product-list {
+	margin: 0 auto;
+	padding: 0;
+	list-style: none;
+	width: 380px;
+}
+
+@media (min-width: 800px) {
+	.product-list {
+		width: 770px;
+	}
+}
+
+@media (min-width: 1200px) {
+	.product-list {
+		width: 1160px;
+	}
+}
+
+.product-list > li {
+	display: inline;
+}
+
+.product-list > li a {
+	display: inline-block;
+	position: relative;
+	width: 300px;
+	height: 300px;
+	padding: 0;
+	margin: 20px;
+	padding: 20px;
+}
+
+.product-list > li a:hover {
+	background-color: #c60c30;
+	color: white;
+}
+
+.product-list > li a img {
+	display: block;
+	margin: 20px auto;
+	height: 240px;
+}
+
+.product-list > li a .title {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	text-align: center;
+	height: 1.5em;
+}
