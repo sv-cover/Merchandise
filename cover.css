@@ -51,7 +51,8 @@ html, body {
 	font-size: 24px;
 }
 
-.product-list {
+.product-list,
+.product-details {
 	margin: 0 auto;
 	padding: 0;
 	list-style: none;
@@ -60,13 +61,30 @@ html, body {
 
 @media (min-width: 800px) {
 	.product-list {
-		width: 770px;
+		widows: 770px;
+	}
+
+	.product-details {
+		width: 470px;
+		padding-left: 300px;
+	}
+
+	.product-details .picture {
+		float: left;
+		width: 300px;
+		box-sizing: border-box;
+		padding: 2em;
+		margin-left: -300px;
 	}
 }
 
 @media (min-width: 1200px) {
 	.product-list {
-		width: 1160px;
+		width: 1160px; 
+	}
+
+	.product-details {
+		width: 860px;
 	}
 }
 
@@ -102,4 +120,69 @@ html, body {
 	right: 0;
 	text-align: center;
 	height: 1.5em;
+}
+
+.product-details dl {
+	
+}
+
+.product-details dl > dt {
+	font-weight: bold;
+	display: inline-block;
+	width: 75px;
+}
+
+.product-details dl > dt:after {
+	content: ':';
+}
+
+.product-details dl > dd {
+	margin: 0;
+	display: inline;
+}
+
+.product-details dl > dd:after {
+	content: '';
+	display: block;
+}
+
+.product-details form {
+	display: block;
+	border: 1px solid #ccc;
+	padding: 1em;
+}
+
+.product-details fieldset {
+	border: none;
+	margin: 0;
+	padding: 0;
+	display: block;
+}
+
+.product-details fieldset + fieldset {
+	margin-top: 1em;
+}
+
+.product-details fieldset > legend {
+	padding: 0;
+	font-weight: bold;
+}
+
+.product-details fieldset > legend:after {
+	content: ':';
+}
+
+.product-details button {
+	margin-top: 1em;
+	border-radius: 3px;
+	padding: 0.5em 2em;
+	border: none;
+	background-color: #c60c30;
+	color: white;
+	font: inherit;
+	cursor: pointer;
+}
+
+.product-details button:hover {
+	text-decoration: underline;
 }

@@ -7,7 +7,7 @@
 	</head>
 	<body>
 		<header class="website-header">
-			<a href="/"><img class="logo" src="images/cover_logo_white.png"></a>
+			<a href="index.php"><img class="logo" src="images/cover_logo_white.png"></a>
 			<h1>Cover Merchandise</h1>
 
 			<a class="cart" href="cart.php">Cart (<span class="cart-item-count">0 items</span>)</a>
