@@ -1,7 +1,5 @@
 <?php
 
-session_start();
-
 require 'include/init.php';
 require 'include/cart.php';
 
@@ -29,7 +27,7 @@ function array_get(array $fields, array $data)
 
 function run()
 {
-	$action = isset($_GET['action']) ? $_GET['action'] : '';
+	$action = isset($_POST['action']) ? $_POST['action'] : '';
 
 	$result = array();
 
@@ -52,8 +50,10 @@ function run()
 			$result = array('cart' => get_cart());
 	}
 
-	return array_merge(array('cart_item_count' => count(get_cart())), $result);
+	return array_merge(array('cart_item_count' => get_cart_item_count()), $result);
 }
+
+header('Content-Type: application/json');
 
 try {
 	echo json_encode(array_merge(array('error' => false), run()));

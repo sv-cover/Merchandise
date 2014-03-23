@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 function add_to_cart($product_id, array $options)
 {
 	$product = get_product($product_id);
@@ -12,15 +14,18 @@ function add_to_cart($product_id, array $options)
 
 	$errors = array();
 
-	foreach ($product->options as $option => $config)
+	if (isset($product->options))
 	{
-		if (!isset($options[$option]))
-			$errors[] = $option;
+		foreach ($product->options as $option => $config)
+		{
+			if (!isset($options[$option]))
+				$errors[] = $option;
 
-		if (!in_array($options[$option], array_keys((array) $config->values)))
-			$errors[] = $option;
+			if (!in_array($options[$option], array_keys((array) $config->values)))
+				$errors[] = $option;
 
-		// Todo: check inter-option restrictions
+			// Todo: check inter-option restrictions
+		}
 	}
 
 	if (!empty($errors))
@@ -52,6 +57,21 @@ function get_cart()
 	}
 
 	return $cart;
+}
+
+function get_cart_item_count()
+{
+	return count($_SESSION['cart']);
+}
+
+function get_cart_price()
+{
+	$sum = 0;
+
+	foreach (get_cart() as $item)
+		$sum += $item->product->price;
+
+	return $sum;
 }
 
 function order_cart($personal_details)

@@ -1,4 +1,7 @@
-<?php require 'include/init.php' ?>
+<?php
+require 'include/init.php';
+require 'include/cart.php';
+?>
 <!DOCTYPE html>
 <html>
 	<head>
@@ -7,25 +10,36 @@
 	</head>
 	<body>
 		<header class="website-header">
-			<a href="index.php"><img class="logo" src="images/cover_logo_white.png"></a>
-			<h1>Cover Merchandise</h1>
+			<a href="https://www.svcover.nl/"><img class="logo" src="https://sd.svcover.nl/Logos/vereniging/white/cover_logo_white_small.png"></a>
+			<h1><a href="index.php">Cover Merchandise</a></h1>
 
-			<a class="cart" href="cart.php">Cart (<span class="cart-item-count">0 items</span>)</a>
+			<a class="cart" href="cart.php">Cart (<span class="cart-item-count"><?=get_cart_item_count()?> items</span>)</a>
 		</header>
 		<div class="website-content">
-			<ul class="product-list">
+			<!--
+			<div class="breadcrumbs">
+				<ul>
+					<li><a href="index.php">Products</a></li>
+				</ul>
+			</div>
+			-->
+			<section class="product-list">
 				<?php foreach (get_products() as $id => $product): ?>
-				<li>
-					<a href="product.php?product=<?=$id?>">
-						<img src="images/<?=$product->image?>">
-						<span class="title"><?=$product->title?></span>
+				<section class="product">
+					<a href="product.php?product=<?=$id?>"><img src="images/<?=$product->image?>" class="product-image"></a>
+					<h3 class="title"><?=$product->title?></h3>
+					<p class="description"><?=$product->description?></p>
+					<a href="product.php?product=<?=$id?>" class="order-now-link">
+						More info
 					</a>
-				</li>
+				</section>
 				<?php endforeach ?>
-			</ul>
+			</section>
 		</div>
 		<footer class="website-footer">
 			<p>Questions or remarks? Please contact <a href="mailto:bestuur@svcover.nl">bestuur@svcover.nl</a>.</p>
 		</footer>
+		<script src="//code.jquery.com/jquery-1.10.2.js"></script>
+		<script src="script.js"></script>
 	</body>
 </html>
