@@ -35,22 +35,25 @@ function run()
 	{
 		case 'add':
 			add_to_cart($_POST['product'], !empty($_POST['options']) ? $_POST['options'] : array());
+			$return_to = 'index.php?status=added';
 			break;
 			
 		case 'remove':
 			remove_from_cart($_POST['item']);
+			$return_to = 'cart.php';
 			break;
 
 		case 'order':
 			$fields = array('name', 'address', 'postal_code', 'place', 'email_address', 'bank_account', 'agree');
 			order_cart(array_get($fields, $_POST));
+			$return_to = 'index.php?status=ordered';
 			break;
-
-		default:
-			$result = array('cart' => get_cart());
 	}
 
-	return array_merge(array('cart_item_count' => get_cart_item_count()), $result);
+	return array_merge(array(
+		'cart_item_count' => get_cart_item_count(),
+		'cart_price' => get_cart_price()
+		), $result);
 }
 
 header('Content-Type: application/json');

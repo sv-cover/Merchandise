@@ -21,7 +21,7 @@ if (!($product = get_product($_GET['product'])))
 			<a href="https://www.svcover.nl/"><img class="logo" src="https://sd.svcover.nl/Logos/vereniging/white/cover_logo_white_small.png"></a>
 			<h1><a href="index.php">Cover Merchandise</a></h1>
 
-			<a class="cart" href="cart.php">Cart (<span class="cart-item-count"><?=get_cart_item_count()?> items</span>)</a>
+			<a class="cart" href="cart.php">Cart (<span class="cart-item-count" data-format-singular="%d item" data-format-plural="%d items"><?=nsprintf('%d item', '%d items', get_cart_item_count())?></span>)</a>
 		</header>
 		<div class="website-content">
 			<!--

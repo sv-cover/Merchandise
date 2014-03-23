@@ -71,6 +71,10 @@ html, body {
 	border-radius: 3px;
 }
 
+.order-form {
+	margin-top: 40px;
+}
+
 @media (min-width: 800px) {
 	.website-content {
 		width: 800px;
@@ -135,17 +139,25 @@ html, body {
 	text-align: center;
 }
 
-.product-details {
-	padding-left: 340px;
-}
-
 .product-details .picture {
-	float: left;
+	display: block;
+	margin: 0 auto;
 	width: 300px;
 	box-sizing: border-box;
 	padding: 20px 20px 20px 20px;
-	margin-left: -320px;
 }
+
+@media (min-width: 800px) {
+	.product-details {
+		padding-left: 340px;
+	}
+
+	.product-details .picture {
+		float: left;
+		margin-left: -320px;
+	}
+}
+
 
 .product-details dl {
 	
@@ -174,6 +186,7 @@ html, body {
 .product-details form {
 	display: block;
 	border: 1px solid #ccc;
+	border-radius: 3px;
 	padding: 1em;
 }
 
@@ -198,7 +211,8 @@ html, body {
 }
 
 .product .order-now-link,
-.product-details button {
+.product-details button,
+.order-form button {
 	border-radius: 3px;
 	padding: 0.5em 2em;
 	border: none;
@@ -210,10 +224,18 @@ html, body {
 
 .product-details fieldset + button {
 	margin-top: 1em;
+	width: 100%;
+}
+
+@media (min-width: 600px) {
+	.product-details fieldset + button {
+		width: auto;
+	}
 }
 
 .product .order-now-link:hover,
-.product-details button:hover {
+.product-details button:hover,
+.order-form button:hover {
 	background: #7F081F;
 	text-decoration: underline;
 }
@@ -232,6 +254,10 @@ html, body {
 .product-details input:hover + label,
 .product-details input + label:hover {
 	text-decoration: underline;
+}
+
+.product-details .added-to-cart-message {
+	margin-left: 1em;
 }
 
 .breadcrumbs ul {
@@ -262,11 +288,12 @@ html, body {
 	bottom: 0;
 	left: 0;
 	right: 0;
+	overflow: auto;
 }
 
 .popup > .popup-backdrop {
 	background-color: black;
-	position: absolute;
+	position: fixed;
 	top: 0;
 	bottom: 0;
 	left: 0;
@@ -274,22 +301,19 @@ html, body {
 }
 
 .popup > .popup-window {
-	max-width: 1180px;
+	max-width: 880px;
 	position: absolute;
-	top: 100px;
+	top: 0;
 	bottom: 0;
 	left: 0;
 	right: 0;
 	margin: 20px auto;
+	padding: 20px;
 	pointer-events: none;
 }
 
 .popup > .popup-window > * {
 	pointer-events: auto;	
-}
-
-.popup > .popup-window > .popup-content {
-	padding: 20px;
 }
 
 .popup > .popup-window > .popup-loading-message {
@@ -398,12 +422,28 @@ html, body {
 	text-align: right;
 }
 
+.cart-contents table .actions {
+	width: 30px;x
+}
+
+.remove-button {
+	display: inline-block;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+	color: blue;
+	text-decoration: underline;
+	font: inherit;
+	font-size: 0.8em;
+}
+
 .cart-contents .title {
 	/*display: block;*/
 }
 
 .cart-contents .details {
-	display: inline;
+	display: inline-block;
+	margin: 0;
 }
 
 .cart-contents .details > dt {
@@ -431,4 +471,48 @@ html, body {
 
 .cart-contents .details > dd:last-child:after {
 	content: ')';
+}
+
+.cart-contents .order-form {
+	max-height: 1000px;
+	overflow: hidden;
+	transition: opacity 500ms, max-height 500ms;
+	opacity: 1;
+}
+
+.cart-contents .order-form.hidden {
+	max-height: 0;
+	opacity: 0;
+}
+
+/* Form css */
+
+.vertical-form label {
+	display: block;
+}
+
+.vertical-form input {
+	display: block;
+	margin-bottom: 1em;
+}
+
+.vertical-form input[type=text] {
+	box-sizing: border-box;
+	font: inherit;
+	width: 100%;
+	border: 1px solid #ccc;
+	padding: 3px 3px;
+	box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+	border-radius: 3px;
+}
+
+.vertical-form input[type=checkbox] {
+	display: block;
+	float: left;
+}
+
+.vertical-form button {
+	display: block;
+	font: inherit;
+	margin-top: 1em;
 }

@@ -24,3 +24,8 @@ function get_product($id)
 
 	return isset($products->$id) ? $products->$id : null;
 }
+
+function nsprintf($singular, $plural, $n)
+{
+	return sprintf($n === 1 ? $singular : $plural, $n);
+}

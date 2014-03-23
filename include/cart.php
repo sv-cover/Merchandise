@@ -61,7 +61,7 @@ function get_cart()
 
 function get_cart_item_count()
 {
-	return count($_SESSION['cart']);
+	return isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
 }
 
 function get_cart_price()
