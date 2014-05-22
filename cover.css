@@ -75,15 +75,15 @@ html, body {
 	margin-top: 40px;
 }
 
-@media (min-width: 800px) {
+@media (min-width: 720px) {
 	.website-content {
-		width: 800px;
+		width: 720px;
 	}
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1000px) {
 	.website-content {
-		width: 1180px;
+		width: 1000px;
 	}
 }
 
@@ -92,7 +92,7 @@ html, body {
 	display: inline-block;
 	vertical-align: top;
 	position: relative;
-	width: 300px;
+	width: 240px;
 	padding: 0;
 	margin: 20px;
 	padding: 20px;
@@ -103,7 +103,13 @@ html, body {
 .product-list .product .product-image {
 	display: block;
 	margin: 20px auto;
-	height: 240px;
+	max-width: 240px;
+}
+
+@media (min-width: 800px) {
+	.product-list .product .product-image {
+		height: 200px;
+	}
 }
 
 .product-list .product .title {
@@ -142,9 +148,8 @@ html, body {
 .product-details .picture {
 	display: block;
 	margin: 0 auto;
-	width: 300px;
+	width: 100%;
 	box-sizing: border-box;
-	padding: 20px 20px 20px 20px;
 }
 
 @media (min-width: 800px) {
@@ -154,10 +159,10 @@ html, body {
 
 	.product-details .picture {
 		float: left;
+		width: 300px;
 		margin-left: -320px;
 	}
 }
-
 
 .product-details dl {
 	
@@ -310,6 +315,10 @@ html, body {
 	margin: 20px auto;
 	padding: 20px;
 	pointer-events: none;
+}
+
+.popup > .popup-window > .popup-content {
+	margin-bottom: 100px;
 }
 
 .popup > .popup-window > * {
