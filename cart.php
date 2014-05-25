@@ -88,6 +88,9 @@ function format_options($item)
 					<input type="checkbox" name="agree" value="yes" id="order-agree">
 					<label for="order-agree">I allow Cover (ID: NL48ZZZ400267070000) to deduct the amount mentioned above from my bank account.</label>
 
+					<label for="order-remarks">Additional remarks:</label>
+					<textarea name="remarks" id="order-remarks" placeholder=""></textarea>
+
 					<button type="submit">Order my shit</button>
 				</form>
 			</div>

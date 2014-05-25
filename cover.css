@@ -217,7 +217,8 @@ html, body {
 
 .product .order-now-link,
 .product-details button,
-.order-form button {
+.order-form button,
+.done-button {
 	border-radius: 3px;
 	padding: 0.5em 2em;
 	border: none;
@@ -498,6 +499,12 @@ html, body {
 
 .vertical-form label {
 	display: block;
+	clear: both;
+}
+
+.vertical-form input[type=checkbox] + label {
+	clear: none;
+	cursor: pointer;
 }
 
 .vertical-form input {
@@ -505,7 +512,8 @@ html, body {
 	margin-bottom: 1em;
 }
 
-.vertical-form input[type=text] {
+.vertical-form input[type=text],
+.vertical-form textarea {
 	box-sizing: border-box;
 	font: inherit;
 	width: 100%;
@@ -525,3 +533,4 @@ html, body {
 	font: inherit;
 	margin-top: 1em;
 }
+
