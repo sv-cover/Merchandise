@@ -116,19 +116,30 @@ window.jQuery(function ($) {
 	$(document).on('submit', 'form.order-form', function (e) {
 		e.preventDefault();
 
-		// Hide the contents
-		$(this).closest('.cart-contents').find('form').hide();
-
-		var message = $('<p>').text('Placing your order for shit…').insertAfter(this),
+		var form = $(this),
+			message = $('<p>').text('Placing your order for shit…').insertAfter(form),
 			button = $('<button>').attr('type', 'button').addClass('done-button').text('Ok, great!').insertAfter(message);
-		
+
+		// Hide the contents
+		form.closest('.cart-contents').find('form').hide();
+
+		// On clicking the done-button, hide the popup entirely.
 		button.click(hidePopup).hide();
 
 		// Do that submit 'n shit.
-		$.post('cart-api.php', $(this).serialize(), function (response) {
-			window.console.log(response);
-			message.text('Your order has been placed and you should receive a confirmation email shortly.');
-			button.show();
+		$.post('cart-api.php', form.serialize(), function (response) {
+			// If there are errors, show the forms again
+			if (response.errors && response.errors.length > 0) {
+				message.remove();
+				form.show();
+				form.find('[name]').removeClass('invalid');
+				$.each(response.errors, function () {
+					form.find("[name='" + this + "']").addClass('invalid');
+				});
+			} else {
+				message.text('Your order has been placed and you should receive a confirmation email shortly.');
+				button.show();
+			}
 		});
 	});
 });

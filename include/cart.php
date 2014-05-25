@@ -104,18 +104,21 @@ function order_cart($personal_details)
 	if (strlen($personal_details['place']) < 2)
 		$errors[] = 'place';
 
-	if (!preg_match('/^\d{4}\s*[a-z]{2}$/', $personal_details['postal_code']))
+	if (!preg_match('/^\d{4}\s*[a-z]{2}$/i', $personal_details['postal_code']))
 		$errors[] = 'postal_code';
 
-	if (strpos('@', $personal_details['email_address']) === false
-		|| strpos('.', $personal_details['email_address']) === false)
+	if (strpos($personal_details['email_address'], '@') === false
+		|| strpos($personal_details['email_address'], '.') === false)
 		$errors[] = 'email_address';
 
-	if (!preg_match('/^[A-Z]{2}\d{2}[A-Z]{4}\d{10}$/', $personal_details['bank_account']))
+	if (!preg_match('/^[A-Z]{2}\d{2}[A-Z]{4}\d{10}$/i', $personal_details['bank_account']))
 		$errors[] = 'bank_account';
 
 	if (empty($personal_details['agree']) || $personal_details['agree'] != 'yes')
 		$errors[] = 'agree';
+
+	if (count($errors) > 0)
+		return compact('errors');
 
 	$mail = "A new order has been submitted:\n"
 		. implode("\n\n", get_cart()) . "\n\n"
