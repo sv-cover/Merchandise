@@ -98,6 +98,8 @@ html, body {
 	padding: 20px;
 	background-color: white;
 	border-radius: 3px;
+	text-decoration: none;
+	color: #333;
 }
 
 .product-list .product .product-image {
@@ -239,7 +241,7 @@ html, body {
 	}
 }
 
-.product .order-now-link:hover,
+.product:hover .order-now-link,
 .product-details button:hover,
 .order-form button:hover {
 	background: #7F081F;

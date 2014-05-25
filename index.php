@@ -27,14 +27,14 @@ require 'include/cart.php';
 			-->
 			<section class="product-list">
 				<?php foreach (get_products() as $id => $product): ?>
-				<section class="product">
-					<a href="product.php?product=<?=$id?>"><img src="images/<?=$product->image?>" class="product-image"></a>
+				<a class="product" href="product.php?product=<?=$id?>">
+					<img src="images/<?=$product->image?>" class="product-image">
 					<h3 class="title"><?=$product->title?></h3>
 					<p class="description"><?=$product->description?></p>
-					<a href="product.php?product=<?=$id?>" class="order-now-link">
+					<span class="order-now-link">
 						More info
-					</a>
-				</section>
+					</span>
+				</a>
 				<?php endforeach ?>
 			</section>
 		</div>
