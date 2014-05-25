@@ -1,5 +1,21 @@
 <?php
 
+class Product
+{
+	public function __construct($id, $config)
+	{
+		foreach ($config as $key => $value)
+			$this->$key = $value;
+
+		$this->id = $id;
+	}
+
+	public function __toString()
+	{
+		return $this->title;
+	}
+}
+
 function get_products()
 {
 	$json = file_get_contents('products.json');
@@ -12,15 +28,18 @@ function get_products()
 	if (!$products)
 		throw new Exception('Could not parse product file');
 
-	foreach ($products as $id => $product)
-		$product->id = $id;
+	foreach ($products as $id => &$product)
+		$product = new Product($id, $product);
 
 	return $products;
 }
 
 function get_product($id)
 {
-	$products = get_products();
+	static $products;
+	
+	if (!$products)
+		$products = get_products();
 
 	return isset($products->$id) ? $products->$id : null;
 }

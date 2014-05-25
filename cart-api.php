@@ -20,7 +20,9 @@ function array_get(array $fields, array $data)
 	$subset = array();
 
 	foreach ($fields as $field)
-		$subset[$field] = $_POST[$field];
+		$subset[$field] = isset($_POST[$field])
+			? $_POST[$field]
+			: null;
 
 	return $subset;
 }

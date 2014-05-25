@@ -2,6 +2,23 @@
 
 session_start();
 
+class Order
+{
+	public $product;
+
+	public $options;
+
+	public function __toString()
+	{
+		$options = array();
+
+		foreach ($this->options as $key => $value)
+			$options[] = $key . ': ' . $value;
+
+		return strval($this->product) . ":\n" . implode("\n", $options);
+	}
+}
+
 function add_to_cart($product_id, array $options)
 {
 	$product = get_product($product_id);
@@ -51,7 +68,7 @@ function get_cart()
 
 	foreach ($_SESSION['cart'] as $item_id => $product_config)
 	{
-		$cart[$item_id] = new stdClass;
+		$cart[$item_id] = new Order();
 		$cart[$item_id]->product = get_product($product_config['product_id']);
 		$cart[$item_id]->options = $product_config['options'];
 	}
@@ -76,5 +93,44 @@ function get_cart_price()
 
 function order_cart($personal_details)
 {
+	$errors = array();
+
+	if (strlen($personal_details['name']) < 2)
+		$errors[] = 'name';
+
+	if (strlen($personal_details['address']) < 5)
+		$errors[] = 'address';
+
+	if (strlen($personal_details['place']) < 2)
+		$errors[] = 'place';
+
+	if (!preg_match('/^\d{4}\s*[a-z]{2}$/', $personal_details['postal_code']))
+		$errors[] = 'postal_code';
+
+	if (strpos('@', $personal_details['email_address']) === false
+		|| strpos('.', $personal_details['email_address']) === false)
+		$errors[] = 'email_address';
+
+	if (!preg_match('/^[A-Z]{2}\d{2}[A-Z]{4}\d{10}$/', $personal_details['bank_account']))
+		$errors[] = 'bank_account';
+
+	if (empty($personal_details['agree']) || $personal_details['agree'] != 'yes')
+		$errors[] = 'agree';
+
+	$mail = "A new order has been submitted:\n"
+		. implode("\n\n", get_cart()) . "\n\n"
+		. "Personal details:\n"
+		. print_r($personal_details, true);
+
+	$headers = array(
+		'From: webcie@svcover.nl',
+		'Reply-To: ' . $personal_details['email_address']);
+
+	// FIXME cc $personal_details['email_address']
+
+	mail('jelmer@ikhoefgeen.nl', 'New merchandise order', $mail, implode("\r\n", $headers));
+	
 	$_SESSION['cart'] = array();
+
+	return array('errors' => array());
 }
