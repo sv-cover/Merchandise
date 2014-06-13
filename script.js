@@ -26,6 +26,7 @@ window.jQuery(function ($) {
 		popupContent.html('').load(href, function () {
 			clearTimeout(showLoadingTimer);
 			popup.removeClass('loading').addClass('loaded');
+			popup.trigger('load');
 		});
 	}
 
@@ -82,6 +83,54 @@ window.jQuery(function ($) {
 				}
 			}
 		});
+	});
+
+	function updateProductOptions(form) {
+		$(form).find('[data-restrictions]').each(function() {
+			var restrictions = $(this).data('restrictions');
+			var PROPERTY = 0, OPERATOR = 1, VALUE = 2;
+			var result = true;
+
+			for (var i = 0; i < restrictions.length && result; ++i) {
+				var lhs = $(form).find('input[type=radio]:checked').filter(function() {
+					return this.name == 'options[' + restrictions[i][PROPERTY] + ']';
+				});
+
+				var rhs = restrictions[i][VALUE];
+
+				result = lhs.filter(function() {
+					switch (restrictions[i][OPERATOR]) {
+						case '=':
+							return this.value == rhs;
+
+						case '<':
+							return this.value < rhs;
+
+						case '>':
+							return this.value > rhs;
+
+						case '!=':
+						case '<>':
+							return this.value != rhs;
+
+						default:
+							throw Error("Unknown operator '" + restrictions[i][OPERATOR] + "'");
+					}
+				}).length > 0;
+			}
+			
+			if (!result) this.checked = false;
+
+			this.disabled = !result;
+		});
+	}
+
+	$(popup).on('load', function() {
+		updateProductOptions(popup.find('form'));
+	});
+
+	$(document).on('change', 'form.add-to-cart-form input[type=radio]', function(e) {
+		updateProductOptions(this.form)
 	});
 
 	$(document).on('click', 'form.remove-item-form button.remove-button', function (e) {

@@ -89,7 +89,7 @@
 					"xs": {
 						"label": "XS",
 						"restrictions": [
-							["sex", "=", "l"]
+							["sex", "=", "f"]
 						]
 					},
 					"s": {"label": "S"},
