@@ -126,13 +126,11 @@ function order_cart($personal_details)
 		. print_r($personal_details, true);
 
 	$headers = array(
-		'From: webcie@svcover.nl',
-		'Reply-To: ' . $personal_details['email_address']);
+		'From: ' . $personal_details['email_address'],
+		'Cc: ' . $personal_details['email_address']);
 
-	// FIXME cc $personal_details['email_address']
+	mail('board@svcover.nl', 'New merchandise order', $mail, implode("\r\n", $headers));
 
-	mail('jelmer@ikhoefgeen.nl', 'New merchandise order', $mail, implode("\r\n", $headers));
-	
 	$_SESSION['cart'] = array();
 
 	return array('errors' => array());

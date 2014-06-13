@@ -7,6 +7,10 @@ html, body {
 	background-color: #eee;
 }
 
+a img {
+	border: none;
+}
+
 .website-header {
 	background: #C60C30;
 	color: white;
@@ -38,6 +42,18 @@ html, body {
 }
 
 @media (max-width: 450px) {
+	body {
+		margin-top: 48px;
+	}
+
+	.website-header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 10;
+	}
+
 	.website-header .cart {
 		position: relative;
 		display: inline-block;

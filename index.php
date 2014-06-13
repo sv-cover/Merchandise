@@ -19,13 +19,6 @@ require 'include/cart.php';
 			<a class="cart" href="cart.php">Cart (<span class="cart-item-count" data-format-singular="%d item" data-format-plural="%d items"><?=nsprintf('%d item', '%d items', get_cart_item_count())?></span>)</a>
 		</header>
 		<div class="website-content">
-			<!--
-			<div class="breadcrumbs">
-				<ul>
-					<li><a href="index.php">Products</a></li>
-				</ul>
-			</div>
-			-->
 			<section class="product-list">
 				<?php foreach (get_products() as $id => $product): ?>
 				<a class="product" href="product.php?product=<?=$id?>">
@@ -40,7 +33,7 @@ require 'include/cart.php';
 			</section>
 		</div>
 		<footer class="website-footer">
-			<p>Questions or remarks? Please contact <a href="mailto:bestuur@svcover.nl">bestuur@svcover.nl</a>.</p>
+			<p>Questions or remarks? Please contact <a href="mailto:board@svcover.nl">board@svcover.nl</a>.</p>
 		</footer>
 		<script src="//code.jquery.com/jquery-1.10.2.js"></script>
 		<script src="script.js"></script>
