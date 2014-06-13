@@ -10,16 +10,15 @@ html, body {
 .website-header {
 	background: #C60C30;
 	color: white;
-	font-size: 32px;
-	line-height: 96px;
+	font-size: 24px;
+	line-height: 48px;
 	padding: 0 1em;
 }
 
 .website-header .logo {
-	width: 200px;
-	height: 65px;
+	width: 62px;
+	height: 20px;
 	vertical-align: middle;
-	margin-right: 1em;
 }
 
 .website-header h1 {
@@ -34,11 +33,51 @@ html, body {
 
 .website-header a {
 	color: white;
+	background: transparent;
+	display: inline;
+}
+
+@media (max-width: 450px) {
+	.website-header .cart {
+		position: relative;
+		display: inline-block;
+		width: 30px;
+		height: 30px;
+		text-indent: 40px;
+		margin-top: 9px;
+		float: right;
+		overflow: hidden;
+		color: white;
+		background: transparent url(images/cart.svg) 0 0 no-repeat;
+	}
+
+	.website-header .cart .cart-item-count {
+		position: absolute;
+		left: 4px;
+		right: 0;
+		top: -5px;
+		text-indent: 0;
+		text-align: center;
+		font-size: 10px;
+		line-height: 30px;
+	}
+}
+
+@media (min-width: 720px) {
+	.website-header {
+		font-size: 32px;
+		line-height: 96px;
+	}
+
+	.website-header .logo {
+		margin-right: 1em;
+		width: 200px;
+		height: 65px;
+	}
 }
 
 .website-content {
 	margin: 0 auto;
-	width: 380px;
 }
 
 .website-content:after {

@@ -7,13 +7,14 @@ require 'include/cart.php';
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="mobileoptimized" content="0">
 		<title>Shit bestellen &mdash; Cover</title>
 		<link rel="stylesheet" href="cover.css">
 	</head>
 	<body>
 		<header class="website-header">
-			<a href="https://www.svcover.nl/"><img class="logo" src="https://sd.svcover.nl/Logos/vereniging/white/cover_logo_white_small.png"></a>
-			<h1><a href="index.php">Cover Merchandise</a></h1>
+			<a href="https://www.svcover.nl/"><img class="logo" alt="Cover" src="//sd.svcover.nl/Logos/Cover/white/cover_logo_white_small.png"></a>
+			<h1><a href="index.php">Merchandise</a></h1>
 
 			<a class="cart" href="cart.php">Cart (<span class="cart-item-count" data-format-singular="%d item" data-format-plural="%d items"><?=nsprintf('%d item', '%d items', get_cart_item_count())?></span>)</a>
 		</header>
