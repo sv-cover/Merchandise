@@ -319,6 +319,16 @@ a img {
 	text-decoration: underline;
 }
 
+.product-details input[disabled] + label {
+	color: #999;
+	text-decoration: none;
+	cursor: default;
+}
+
+.product-details fieldset > span {
+	white-space: nowrap;
+}
+
 .product-details .added-to-cart-message {
 	margin-left: 1em;
 }
@@ -485,8 +495,14 @@ a img {
 }
 
 .cart-contents table .price {
-	width: 6em;
+	width: 4em;
 	text-align: right;
+}
+
+@media (min-width: 720px) {
+	.cart-contents table .price {
+		width: 6em;
+	}
 }
 
 .cart-contents table .actions {

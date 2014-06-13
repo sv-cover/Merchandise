@@ -51,8 +51,10 @@ if (!($product = get_product($_GET['product'])))
 							<fieldset>
 								<legend><?=$config->label?></legend>
 								<?php foreach ($config->values as $value => $option): ?>
-									<input type="radio" id="<?=$name?>-<?=$value?>" name="options[<?=$name?>]" value="<?=$value?>">
-									<label for="<?=$name?>-<?=$value?>"><?=$option->label?></label>
+									<span>
+										<input type="radio" id="<?=$name?>-<?=$value?>" name="options[<?=$name?>]" value="<?=$value?>"<?=isset($option->restrictions)? sprintf(' data-restrictions="%s"', htmlspecialchars(json_encode($option->restrictions), ENT_QUOTES)) : ''?>>
+										<label for="<?=$name?>-<?=$value?>"><?=$option->label?></label>
+									</span>
 								<?php endforeach ?>
 							</fieldset>
 						<?php endforeach ?>
