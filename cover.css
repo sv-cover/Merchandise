@@ -116,6 +116,7 @@ a img {
 .product-list {
 	margin: 0 auto;
 	padding: 0;
+	text-align: center;
 }
 
 .product-details,
@@ -130,9 +131,13 @@ a img {
 	margin-top: 40px;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 650px) {
 	.website-content {
-		width: 720px;
+		width: 650px;
+	}
+
+	.product-list {
+		text-align: left;
 	}
 }
 
@@ -144,6 +149,7 @@ a img {
 
 
 .product-list .product {
+	text-align: left;
 	display: inline-block;
 	vertical-align: top;
 	position: relative;
