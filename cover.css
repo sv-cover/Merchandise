@@ -236,6 +236,7 @@ a img {
 		background: white;
 		transition: opacity ease-in-out 200ms;
 		pointer-events: none;
+		border-radius: 0 3px 3px 0;
 	}
 }
 
