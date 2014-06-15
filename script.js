@@ -45,12 +45,18 @@ window.jQuery(function ($) {
 	}
 
 	$(document).on('click', "a[href^='product.php']", function (e) {
+		if (e.metaKey || e.shiftKey || e.altKey || e.ctrlKey)
+			return;
+
 		var productName = $(this).closest('.product').find('.title').text();
 		showPopup(this.href + ' .product-details', productName);
 		e.preventDefault();
 	});
 
 	$(document).on('click', "a[href^='cart.php']", function (e) {
+		if (e.metaKey || e.shiftKey || e.altKey || e.ctrlKey)
+			return;
+
 		showPopup(this.href + ' .cart-contents', 'cart');
 		e.preventDefault();
 	});
