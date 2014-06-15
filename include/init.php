@@ -48,3 +48,11 @@ function nsprintf($singular, $plural, $n)
 {
 	return sprintf($n === 1 ? $singular : $plural, $n);
 }
+
+function render_template()
+{
+	ob_start();
+	extract(func_get_arg(1));
+	include func_get_arg(0);
+	return ob_get_clean();
+}
