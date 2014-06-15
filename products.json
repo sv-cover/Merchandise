@@ -80,7 +80,7 @@
 		},
 		"price": 3.50,
 		"details": {
-			"Delivery": "Can be directly obtained from the Coverkamer.",
+			"Delivery": "Can be directly obtained from the Cover room.",
 			"Color": "Black with red",
 			"Print": "Red"
 		}
@@ -120,7 +120,7 @@
 		},
 		"price": 2.50,
 		"details": {
-			"Delivery": "Can be directly obtained from the Coverkamer.",
+			"Delivery": "Can be directly obtained from the Cover room.",
 			"Color": "Red frame, dark glasses",
 			"Print": "White"
 		}
@@ -133,7 +133,7 @@
 		},
 		"price": 11.00,
 		"details": {
-			"Delivery": "Can be directly obtained from the Coverkamer.",
+			"Delivery": "Can be directly obtained from the Cover room.",
 			"Color": "Red",
 			"Print": "Stiched, white on the end."
 		}
