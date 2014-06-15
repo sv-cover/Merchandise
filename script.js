@@ -191,4 +191,43 @@ window.jQuery(function ($) {
 			}
 		});
 	});
+
+	var $preview = $('<div class="product-preview">');
+	var delay = 300;
+	var detachDelay;
+
+	$(document).on('mouseover', '.product-details .picture[data-large]', function(e) {
+		var image = e.target;
+		clearTimeout(detachDelay);
+
+		$preview.css('opacity', 0);
+		$preview.css('background-image', 'url(' + $(image).data('large') + ')');
+		$preview.css('background-size', '200%');
+
+		// Delay fade-in to prevent annoyances
+		setTimeout(function() { $preview.css('opacity', 1); }, delay);
+
+		$(image).closest('.product-details').append($preview);
+
+		$(image).on('mousemove', function(e) {
+			var offset = $(image).offset();
+			var x = (e.pageX - offset.left) / image.width,
+				y = (e.pageY - offset.top) / image.height;
+
+			$preview.css('background-position', (x * 100) + '% ' + (y * 100) + '%');
+		});
+
+		$(image).on('mouseout', function() {
+			$(image).off('mousemove');
+			$(image).off('mouseout');
+			$preview.css('opacity', 0);
+
+			// Wait for fade-out css transition to finish
+			delay = 0; // When hovering again inside the 500ms window, don't delay again.
+			detachDelay = setTimeout(function() {
+				delay = 300;
+				$preview.detach();
+			}, 500);
+		});
+	});
 });

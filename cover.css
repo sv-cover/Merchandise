@@ -218,12 +218,24 @@ a img {
 @media (min-width: 800px) {
 	.product-details {
 		padding-left: 340px;
+		position: relative;
 	}
 
 	.product-details .picture {
 		float: left;
 		width: 300px;
 		margin-left: -320px;
+	}
+
+	.product-details .product-preview {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 340px;
+		right: 0;
+		background: white;
+		transition: opacity ease-in-out 200ms;
+		pointer-events: none;
 	}
 }
 
