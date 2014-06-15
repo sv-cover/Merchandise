@@ -3,10 +3,12 @@
 		"title": "Cover hoody",
 		"description": "When you're chilling at a movie night or attending a lecture, you'll quickly notice how prominent the color red is. This is of course due to all the beautiful Cover hoodies and everyone can contribute to this effect!",
 		"images": {
-			"small": "hoody.jpg"
+			"small": "hoody.jpg",
+			"large": "hoody-large.jpg"
 		},
 		"price": 37.00,
 		"details": {
+			"Model": "HAN6190 / HAN6510",
 			"Delivery": "Approx. 10 days after ordering.",
 			"Color": "Dark red",
 			"Print": "Printed, red, white on chest and back."
@@ -22,12 +24,6 @@
 			"size": {
 				"label": "Size",
 				"values": {
-					"xs": {
-						"label": "XS",
-						"restrictions": [
-							["sex", "=", "f"]
-						]
-					},
 					"s": {"label": "S"},
 					"m": {"label": "M"},
 					"l": {"label": "L"},
@@ -45,10 +41,12 @@
 		"title": "Cover sweatpants",
 		"description": "In style to the gym, or maybe even run the Batavierenrace together with the Conditie? Strolling around Intro-camp in chillpants, or maybe on a late morning with a hangover after a night in town with the Actie? Who would not wan't such a perfect pants!",
 		"images": {
-			"small": "sweatpants.jpg"
+			"small": "sweatpants.jpg",
+			"large": "sweatpants-full.jpg"
 		},
-		"price": 20.00,
+		"price": 16.00,
 		"details": {
+			"Model": "GIL18400",
 			"Delivery": "Approx. 10 days after ordering.",
 			"Color": "Black",
 			"Print": "Printed, white on the side."
@@ -89,21 +87,22 @@
 	},
 	"cover-dress": {
 		"title": "Cover dress",
-		"description": "Finally!",
+		"description": "Finally! Not as chill as a pair of chillpants, not as warm as a hoody, but an elegant and stylish black T-shirt tank dress with the Cover logo on it.",
 		"images": {
-			"small": "dress.jpg"
+			"small": "dress.jpg",
+			"large": "dress-full.jpg"
 		},
-		"price": 37.00,
+		"price": 17.50,
 		"details": {
+			"Model": "Bella 6012",
 			"Delivery": "Approx. 10 days after ordering.",
-			"Color": "Dark red",
-			"Print": "Printed, red, white on chest and back."
+			"Color": "Black",
+			"Print": "Printed, white on chest"
 		},
 		"options": {
 			"size": {
 				"label": "Size",
 				"values": {
-					"xs": {"label": "XS"},
 					"s": {"label": "S"},
 					"m": {"label": "M"},
 					"l": {"label": "L"},
@@ -147,6 +146,7 @@
 		},
 		"price": 9.00,
 		"details": {
+			"Model": "LEM1400 / LEM1425",
 			"Delivery": "Approx. 10 days after ordering.",
 			"Color": "Black",
 			"Print": "Printed, red, on front like in the photo.",
