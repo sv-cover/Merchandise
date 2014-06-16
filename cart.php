@@ -1,6 +1,7 @@
 <?php
 require 'include/init.php';
 require 'include/cart.php';
+require 'include/session.php';
 
 function format_options($item)
 {
@@ -18,6 +19,11 @@ $title = 'Cart';
 
 $cart = get_cart();
 
-$content = render_template('templates/cart.phtml', compact('cart'));
+$user = get_cover_session();
+
+if ($user)
+	$user->naam = implode(' ', array_filter(array($user->voornaam, $user->tussenvoegsel, $user->achternaam)));
+
+$content = render_template('templates/cart.phtml', compact('cart', 'user'));
 
 echo render_template('templates/layout.phtml', compact('title', 'content'));
