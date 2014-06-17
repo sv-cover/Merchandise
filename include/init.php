@@ -18,7 +18,21 @@ class Product
 
 function get_products()
 {
-	$json = file_get_contents('products.json');
+	$search_paths = array(
+		'/home/cover/bestuur/Website/Merchandise/products.json',
+		dirname(__FILE__) . '/../products.json'
+	);
+
+	foreach ($search_paths as $path)
+	{
+		if (file_exists($path))
+		{
+			$product_file = $path;
+			break;
+		}
+	}
+
+	$json = file_get_contents($product_file);
 
 	if (!$json)
 		throw new Exception('Could not load products');
