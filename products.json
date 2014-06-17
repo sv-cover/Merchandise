@@ -1,0 +1,180 @@
+{
+	"cover-hoody": {
+		"title": "Cover hoody",
+		"description": "When you're chilling at a movie night or attending a lecture, you'll quickly notice how prominent the color red is. This is of course due to all the beautiful Cover hoodies and everyone can contribute to this effect!",
+		"images": {
+			"small": "hoody.jpg",
+			"large": "hoody-large.jpg"
+		},
+		"price": 33.00,
+		"details": {
+			"Model": "HAN6190/HAN6510",
+			"Delivery": "Approx. 10 days after ordering.",
+			"Color": "Dark red",
+			"Print": "Printed, red, white on chest and back."
+		},
+		"options": {
+			"sex": {
+				"label": "Sex",
+				"values": {
+					"m": {"label": "Male"},
+					"f": {"label": "Female"}
+				}
+			},
+			"size": {
+				"label": "Size",
+				"values": {
+					"s": {"label": "S"},
+					"m": {"label": "M"},
+					"l": {"label": "L"},
+					"xl": {
+						"label": "XL",
+						"restrictions": [
+							["sex", "=", "m"]
+						]
+					}
+				}
+			}
+		}
+	},
+	"cover-sweatpants": {
+		"title": "Cover sweatpants",
+		"description": "In style to the gym, or maybe even run the Batavierenrace together with the Conditie? Strolling around Intro-camp in chillpants, or maybe on a late morning with a hangover after a night in town with the Actie? Who would not wan't such a perfect pants!",
+		"images": {
+			"small": "sweatpants.jpg",
+			"large": "sweatpants-full.jpg"
+		},
+		"price": 23.00,
+		"details": {
+			"Model": "FR600/FR601",
+			"Delivery": "Approx. 10 days after ordering.",
+			"Color": "Black",
+			"Print": "Printed, white on the side."
+		},
+		"options": {
+			"sex": {
+				"label": "Sex",
+				"values": {
+					"m": {"label": "Male"},
+					"f": {"label": "Female"}
+				}
+			},
+			"size": {
+				"label": "Size",
+				"values": {
+					"s": {"label": "S"},
+					"m": {"label": "M"},
+					"l": {"label": "L"},
+					"xl": {"label": "XL"},
+					"xxl": {"label": "XXL"}
+				}
+			}
+		}
+	},
+	"cover-mug": {
+		"title": "Cover mug (limited)",
+		"description": "Tea, cocktails, hot chocolate, there is really no reason why you shouldn't be drinking your favorite drink from this mug. It is large, the ear is large enough to drink hot beverages without burning your fingers off and it has a blackboard-like coating. Chalk included!",
+		"images": {
+			"small": "mug.jpg",
+			"large": "mug-full.jpg"
+		},
+		"price": 3.50,
+		"details": {
+			"Delivery": "Can be directly obtained from the Cover room.",
+			"Color": "Black with red",
+			"Print": "Red"
+		}
+	},
+	"cover-dress": {
+		"title": "Cover dress",
+		"description": "Finally! Not as chill as a pair of chillpants, not as warm as a hoody, but an elegant and stylish black T-shirt tank dress with the Cover logo on it.",
+		"images": {
+			"small": "dress.jpg",
+			"large": "dress-full.jpg"
+		},
+		"price": 17.50,
+		"details": {
+			"Model": "Bella 6012",
+			"Delivery": "Approx. 10 days after ordering.",
+			"Color": "Black",
+			"Print": "Printed, white on chest"
+		},
+		"options": {
+			"size": {
+				"label": "Size",
+				"values": {
+					"s": {"label": "S"},
+					"m": {"label": "M"},
+					"l": {"label": "L"},
+					"xl": {"label": "XL"}
+				}
+			}
+		}
+	},
+	"cover-sunglasses": {
+		"title": "Cover sunglasses (limited)",
+		"description": "It is sunny outside! It is sunny at your vacation destination! Bring Cover with you while protecting your eyes and preventing an aweful headacke. And on top of that, it looks ridiculously stylish!",
+		"images": {
+			"small": "sunglasses.jpg",
+			"large": "sunglasses-full.jpg"
+		},
+		"price": 2.75,
+		"details": {
+			"Delivery": "Can be directly obtained from the Cover room.",
+			"Color": "Red frame, dark glasses",
+			"Print": "White"
+		}
+	},
+	"cover-scarf": {
+		"title": "Cover scarf (limited)",
+		"description": "The Cover scarf is perfect for that strong winter. There are only a few more scarfs available, so be quick about it!",
+		"images": {
+			"small": "scarf.jpg"
+		},
+		"price": 11.00,
+		"details": {
+			"Delivery": "Can be directly obtained from the Cover room.",
+			"Color": "Red",
+			"Print": "Stiched, white on the end."
+		}
+	},
+	"cover-boxer": {
+		"title": "Cover boxer",
+		"description": "This item does not need a lot of marketing, the swagfactor is unprecedented! Who does not want to drop his/her troursers just to take a quick peek?",
+		"images": {
+			"small": "boxer.jpg"
+		},
+		"price": 9.00,
+		"details": {
+			"Model": "LEM1400/LEM1425",
+			"Delivery": "Approx. 10 days after ordering.",
+			"Color": "Black",
+			"Print": "Printed, red, on front like in the photo.",
+			"Note!": "The sizes are on the small side. Order one or two sizes larger than you would normally order."
+		},
+		"options": {
+			"sex": {
+				"label": "Sex",
+				"values": {
+					"m": {"label": "Male"},
+					"f": {"label": "Female"}
+				}
+			},
+			"size": {
+				"label": "Size",
+				"values": {
+					"s": {"label": "S"},
+					"m": {"label": "M"},
+					"l": {"label": "L"},
+					"xl": {"label": "XL"},
+					"xxl": {
+						"label": "XXL",
+						"restrictions": [
+							["sex", "=", "m"]
+						]
+					}
+				}
+			}
+		}
+	}
+}

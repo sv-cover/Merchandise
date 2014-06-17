@@ -1,0 +1,30 @@
+<div class="product-details">
+	<img class="picture" src="images/<?=$product->images->small?>"<?php if (isset($product->images->large)) echo ' data-large="images/' . $product->images->large . '"' ?>>
+	<h2 class="title"><?=$product->title ?></h2>
+	<p class="description"><?=$product->description?></p>
+	<p class="price">Price: &euro;&nbsp;<?=number_format($product->price, 2, ',', '.') ?></p>
+	<dl class="details">
+		<?php foreach ($product->details as $key => $value): ?>
+		<dt><?= htmlspecialchars($key) ?></dt>
+		<dd><?= htmlspecialchars($value) ?></dd>
+		<?php endforeach ?>
+	</dl>
+	<form method="post" action="cart.php" class="add-to-cart-form">
+		<input type="hidden" name="action" value="add">
+		<input type="hidden" name="product" value="<?=$product->id?>">
+		<?php if (!empty($product->options)): ?>
+			<?php foreach ($product->options as $name => $config): ?>
+				<fieldset>
+					<legend><?=$config->label?></legend>
+					<?php foreach ($config->values as $value => $option): ?>
+						<span>
+							<input type="radio" id="<?=$name?>-<?=$value?>" name="options[<?=$name?>]" value="<?=$value?>"<?=isset($option->restrictions)? sprintf(' data-restrictions="%s"', htmlspecialchars(json_encode($option->restrictions), ENT_QUOTES)) : ''?>>
+							<label for="<?=$name?>-<?=$value?>"><?=$option->label?></label>
+						</span>
+					<?php endforeach ?>
+				</fieldset>
+			<?php endforeach ?>
+		<?php endif ?>
+		<button type="submit">Add to cart</button>
+	</form>
+</div>
