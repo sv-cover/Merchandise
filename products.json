@@ -6,9 +6,9 @@
 			"small": "hoody.jpg",
 			"large": "hoody-large.jpg"
 		},
-		"price": 37.00,
+		"price": 33.00,
 		"details": {
-			"Model": "HAN6190 / HAN6510",
+			"Model": "HAN6190/HAN6510",
 			"Delivery": "Approx. 10 days after ordering.",
 			"Color": "Dark red",
 			"Print": "Printed, red, white on chest and back."
@@ -44,9 +44,9 @@
 			"small": "sweatpants.jpg",
 			"large": "sweatpants-full.jpg"
 		},
-		"price": 16.00,
+		"price": 23.00,
 		"details": {
-			"Model": "GIL18400",
+			"Model": "FR600/FR601",
 			"Delivery": "Approx. 10 days after ordering.",
 			"Color": "Black",
 			"Print": "Printed, white on the side."
@@ -118,7 +118,7 @@
 			"small": "sunglasses.jpg",
 			"large": "sunglasses-full.jpg"
 		},
-		"price": 2.50,
+		"price": 2.75,
 		"details": {
 			"Delivery": "Can be directly obtained from the Cover room.",
 			"Color": "Red frame, dark glasses",
@@ -146,7 +146,7 @@
 		},
 		"price": 9.00,
 		"details": {
-			"Model": "LEM1400 / LEM1425",
+			"Model": "LEM1400/LEM1425",
 			"Delivery": "Approx. 10 days after ordering.",
 			"Color": "Black",
 			"Print": "Printed, red, on front like in the photo.",
