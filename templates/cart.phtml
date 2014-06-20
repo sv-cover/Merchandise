@@ -42,11 +42,11 @@
 		<label for="order-address">Address:</label>
 		<input type="text" name="address" id="order-address" placeholder="Address and house number" value="<?=$user ? htmlspecialchars($user->adres) : ''?>">
 
-		<label for="order-place">Place of residence:</label>
-		<input type="text" name="place" id="order-place" placeholder="e.g. Groningen" value="<?=$user ? htmlspecialchars($user->woonplaats) : ''?>">
-
 		<label for="order-postal-code">Postal code:</label>
 		<input type="text" name="postal_code" id="order-postal-code" placeholder="e.g. 9700AB" value="<?=$user ? htmlspecialchars($user->postcode) : ''?>">
+
+		<label for="order-place">Place of residence:</label>
+		<input type="text" name="place" id="order-place" placeholder="e.g. Groningen" value="<?=$user ? htmlspecialchars($user->woonplaats) : ''?>">
 
 		<label for="order-email-address">Email address:</label>
 		<input type="text" name="email_address" id="order-email-address" placeholder="Your email address" value="<?=$user ? htmlspecialchars($user->email) : ''?>">

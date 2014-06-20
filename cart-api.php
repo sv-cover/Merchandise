@@ -46,7 +46,7 @@ function run()
 			break;
 
 		case 'order':
-			$fields = array('name', 'address', 'postal_code', 'place', 'email_address', 'bank_account', 'agree');
+			$fields = array('name', 'address', 'postal_code', 'place', 'email_address', 'bank_account', 'agree', 'remarks');
 			$result = order_cart(array_get($fields, $_POST));
 			$return_to = 'index.php?status=ordered';
 			break;
