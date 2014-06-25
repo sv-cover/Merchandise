@@ -198,12 +198,50 @@ window.jQuery(function ($) {
 		});
 	});
 
+	var updateProductThumbnails = function(root)
+	{
+		var $picture = $(root).find('.product-pictures .picture');
+		var $details = $(root).find('.product-pictures .picture-detail').closest('a');
+
+		console.log($picture.length, $details.length);
+
+		if ($details.length === 0)
+			return;
+
+		$picture.data('large', $details.first().attr('href'));
+
+		if ($details.length === 1) {
+			$details.first().hide();
+			return;
+		}
+
+		$details.first().addClass('current');
+
+		$details.on('click', function(e) {
+			$picture.attr('src', this.href);
+			$picture.data('large', this.href);
+			$details.removeClass('current');
+			$(this).addClass('current');
+			e.preventDefault();
+		});
+	};
+
+	updateProductThumbnails(document);
+
+	$(popup).on('load', function() {
+		updateProductThumbnails(popup);
+	});
+
 	var $preview = $('<div class="product-preview">');
 	var delay = 300;
 	var detachDelay;
 
-	$(document).on('mouseover', '.product-details .picture[data-large]', function(e) {
+	$(document).on('mouseover', '.product-details .picture', function(e) {
 		var image = e.target;
+
+		if (!$(image).data('large'))
+			return;
+
 		clearTimeout(detachDelay);
 
 		$preview.css('opacity', 0);

@@ -1,5 +1,10 @@
 <div class="product-details">
-	<img class="picture" src="images/<?=$product->images->small?>"<?php if (isset($product->images->large)) echo ' data-large="images/' . $product->images->large . '"' ?>>
+	<div class="product-pictures">
+		<img class="picture" src="images/<?=$product->images->small?>">
+		<?php if (isset($product->images->large)) foreach ($product->images->large as $image): ?>
+		<a href="images/<?=$image?>"><img class="picture-detail" src="images/<?=$image?>"></a>
+		<?php endforeach ?>
+	</div>
 	<h2 class="title"><?=$product->title ?></h2>
 	<p class="description"><?=$product->description?></p>
 	<p class="price">Price: &euro;&nbsp;<?=number_format($product->price, 2, ',', '.') ?></p>

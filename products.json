@@ -4,7 +4,7 @@
 		"description": "When you're chilling at a movie night or attending a lecture, you'll quickly notice how prominent the color red is. This is of course due to all the beautiful Cover hoodies and everyone can contribute to this effect!",
 		"images": {
 			"small": "hoody.jpg",
-			"large": "hoody-large.jpg"
+			"large": ["hoody-large.jpg"]
 		},
 		"price": 33.00,
 		"details": {
@@ -42,7 +42,7 @@
 		"description": "In style to the gym, or maybe even run the Batavierenrace together with the Conditie? Strolling around Intro-camp in chillpants, or maybe on a late morning with a hangover after a night in town with the Actie? Who would not wan't such a perfect pants!",
 		"images": {
 			"small": "sweatpants.jpg",
-			"large": "sweatpants-full.jpg"
+			"large": ["sweatpants-full.jpg"]
 		},
 		"price": 23.00,
 		"details": {
@@ -76,7 +76,7 @@
 		"description": "Tea, cocktails, hot chocolate, there is really no reason why you shouldn't be drinking your favorite drink from this mug. It is large, the ear is large enough to drink hot beverages without burning your fingers off and it has a blackboard-like coating. Chalk included!",
 		"images": {
 			"small": "mug.jpg",
-			"large": "mug-full.jpg"
+			"large": ["mug-full.jpg"]
 		},
 		"price": 3.50,
 		"details": {
@@ -90,7 +90,7 @@
 		"description": "Finally! Not as chill as a pair of chillpants, not as warm as a hoody, but an elegant and stylish black T-shirt tank dress with the Cover logo on it.",
 		"images": {
 			"small": "dress.jpg",
-			"large": "dress-full.jpg"
+			"large": ["dress-full.jpg"]
 		},
 		"price": 17.50,
 		"details": {
@@ -116,7 +116,7 @@
 		"description": "It is sunny outside! It is sunny at your vacation destination! Bring Cover with you while protecting your eyes and preventing an aweful headacke. And on top of that, it looks ridiculously stylish!",
 		"images": {
 			"small": "sunglasses.jpg",
-			"large": "sunglasses-full.jpg"
+			"large": ["sunglasses-full.jpg"]
 		},
 		"price": 2.75,
 		"details": {
@@ -129,7 +129,8 @@
 		"title": "Cover scarf (limited)",
 		"description": "The Cover scarf is perfect for that strong winter. There are only a few more scarfs available, so be quick about it!",
 		"images": {
-			"small": "scarf.jpg"
+			"small": "scarf.jpg",
+			"large": ["scarf-2.jpg", "scarf-1.jpg", "scarf-0.jpg"]
 		},
 		"price": 11.00,
 		"details": {
