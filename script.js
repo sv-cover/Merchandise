@@ -203,8 +203,6 @@ window.jQuery(function ($) {
 		var $picture = $(root).find('.product-pictures .picture');
 		var $details = $(root).find('.product-pictures .picture-detail').closest('a');
 
-		console.log($picture.length, $details.length);
-
 		if ($details.length === 0)
 			return;
 
@@ -274,4 +272,79 @@ window.jQuery(function ($) {
 			}, 500);
 		});
 	});
+	
+	var fancyHeader = function() {
+		var ranges = {
+			'.website-header .logo': {
+				'width': [200, 62, '%fpx'],
+				'height': [65, 20, '%fpx'],
+				'margin-right': [18, 0, '%fpx']
+			},
+
+			'.website-header': {
+				'font-size': [32, 24, '%fpx'],
+				'line-height': [96, 48, '%fpx'],
+				'box-shadow': [0, 2, '0 %fpx 5px rgba(0,0,0,0.26)']
+			}
+		};
+
+		var calculateValue = function(range, run) {
+			return range[1] + (range[0] - range[1]) * run;
+		};
+
+		var prevrun = null;
+
+		var repaintHeader = function() {
+			requestAnimationFrame(function() {
+				var run = 1 - Math.min($(window).scrollTop(), 48) / 48;
+
+				if (run > 1)
+					run = 1 + Math.log(run) / Math.log(4);
+
+				if (run == prevrun)
+					return;
+
+				prevrun = run;
+
+				for (var selector in ranges) {
+					var $el = $(selector);
+
+					for (var property in ranges[selector]) {
+						var range = ranges[selector][property];
+						var value = calculateValue(range, run);
+						$el.css(property, range[2].replace('%f', value));
+					}
+				}
+			});
+		};
+
+		var resetHeader = function() {
+			for (var selector in ranges)
+				$(selector).attr('style', '');
+
+			prevrun = null;
+		};
+
+		var registered = false;
+
+		var updateRepaintHeaderListener = function() {
+			if (!registered && $(window).width() > 720) {
+				$(window).on('scroll', repaintHeader);
+				repaintHeader();
+				registered = true;
+			}
+			else if (registered && $(window).width() <= 720) {
+				$(window).off('scroll', repaintHeader);
+				resetHeader();
+				registered = false;
+			}
+		};
+
+		$(window).resize(updateRepaintHeaderListener);
+
+		updateRepaintHeaderListener();
+	};
+
+	if (requestAnimationFrame)
+		fancyHeader();
 });

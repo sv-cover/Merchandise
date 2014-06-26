@@ -1,6 +1,6 @@
 html, body {
 	font: 16px/24px sans-serif;
-	margin: 0;
+	margin: 32px 0 0 0;
 	padding: 0;
 	height: 100%;
 	position: relative;
@@ -17,12 +17,20 @@ a img {
 	font-size: 24px;
 	line-height: 48px;
 	padding: 0 1em;
-}
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 10;
+	box-shadow: 0 2px 5px rgba(0,0,0,0.26);
+	transition: line-height 50ms, font-size 50ms;
+}	
 
 .website-header .logo {
 	width: 62px;
 	height: 20px;
 	vertical-align: middle;
+	transition: width 50ms, height 50ms, margin 50ms;
 }
 
 .website-header h1 {
@@ -42,18 +50,6 @@ a img {
 }
 
 @media (max-width: 450px) {
-	body {
-		margin-top: 48px;
-	}
-
-	.website-header {
-		position: fixed;
-		top: 0;
-		left: 0;
-		right: 0;
-		z-index: 10;
-	}
-
 	.website-header .cart {
 		position: relative;
 		display: inline-block;
@@ -80,13 +76,18 @@ a img {
 }
 
 @media (min-width: 720px) {
+	body {
+		margin-top: 84px;
+	}
+
 	.website-header {
 		font-size: 32px;
 		line-height: 96px;
+		box-shadow: none;
 	}
 
 	.website-header .logo {
-		margin-right: 1em;
+		margin-right: 18px;
 		width: 200px;
 		height: 65px;
 	}
@@ -110,7 +111,7 @@ a img {
 
 .website-header .cart {
 	float: right;
-	font-size: 24px;
+	font-size: 0.75em;
 }
 
 .product-list {
