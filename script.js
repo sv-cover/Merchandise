@@ -345,6 +345,6 @@ window.jQuery(function ($) {
 		updateRepaintHeaderListener();
 	};
 
-	if (requestAnimationFrame)
+	if (window.requestAnimationFrame)
 		fancyHeader();
 });
