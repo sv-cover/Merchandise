@@ -285,6 +285,10 @@ window.jQuery(function ($) {
 				'font-size': [32, 24, '%fpx'],
 				'line-height': [96, 48, '%fpx'],
 				'box-shadow': [0, 2, '0 %fpx 5px rgba(0,0,0,0.26)']
+			},
+
+			'.popup > .popup-window': {
+				'top': [65, 20, '%fpx']
 			}
 		};
 
