@@ -15,7 +15,7 @@ a img {
 	background: #C60C30;
 	color: white;
 	font-size: 24px;
-	line-height: 48px;
+	height: 48px;
 	padding: 0 1em;
 	position: fixed;
 	top: 0;
@@ -29,12 +29,14 @@ a img {
 .website-header .logo {
 	width: 62px;
 	height: 20px;
-	vertical-align: middle;
-	transition: width 50ms, height 50ms, margin 50ms;
+	margin-right: 8px;
+}
+
+.website-header .logo img {
+	width: 100%;
 }
 
 .website-header h1 {
-	display: inline;
 	font-size: 1em;
 }
 
@@ -56,6 +58,7 @@ a img {
 		width: 30px;
 		height: 30px;
 		text-indent: 40px;
+		line-height: 40px;
 		margin-top: 9px;
 		float: right;
 		overflow: hidden;
@@ -82,8 +85,8 @@ a img {
 
 	.website-header {
 		font-size: 32px;
-		line-height: 96px;
 		box-shadow: none;
+		height: 92px;
 	}
 
 	.website-header .logo {
@@ -109,8 +112,32 @@ a img {
 	text-align: center;
 }
 
+.website-header {
+	display: -webkit-box;
+	display: -moz-box;
+	display: -ms-flexbox;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-direction: row;
+	flex-direction: row;
+	-webkit-align-items: center;
+	align-items: center;
+	-webkit-justify-content: center;
+	justify-content: center;
+}
+
+.website-header h1 {
+	flex-grow: 1;
+	-webkit-flex-grow: 1;
+}
+
+.website-header h1 a {
+	display: inline-block;
+}
+
 .website-header .cart {
-	float: right;
+	display: inline-block;
+	vertical-align: middle;
 	font-size: 0.75em;
 }
 

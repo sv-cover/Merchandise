@@ -276,14 +276,25 @@ window.jQuery(function ($) {
 	var fancyHeader = function() {
 		var ranges = {
 			'.website-header .logo': {
-				'width': [200, 62, '%fpx'],
-				'height': [65, 20, '%fpx'],
+				'transform': [0, -68, 1.0, 0.32,'translateX(%fpx) scale(%f)'],
 				'margin-right': [18, 0, '%fpx']
 			},
 
+			'.website-header .cart': {
+				'transform': [0, 20, 1.0, 0.75, 'translateX(%fpx) scale(%f)']
+			},
+
+			'.website-header h1': {
+				'transform': [0, -142, 'translateX(%fpx)']
+			},
+
+			'.website-header h1 a': {
+				'transform': [1.0, 0.75, 'scale(%f)']
+			},
+
 			'.website-header': {
-				'font-size': [32, 24, '%fpx'],
-				'line-height': [96, 48, '%fpx'],
+				// 'font-size': [32, 24, '%fpx'],
+				'height': [96, 48, '%fpx'],
 				'box-shadow': [0, 2, '0 %fpx 5px rgba(0,0,0,0.26)']
 			},
 
@@ -294,6 +305,12 @@ window.jQuery(function ($) {
 
 		var calculateValue = function(range, run) {
 			return range[1] + (range[0] - range[1]) * run;
+		};
+
+		var vsprintf = function(format, values) {
+			for (var i = 0; i < values.length; ++i)
+				format = format.replace('%f', values[i]);
+			return format;
 		};
 
 		var prevrun = null;
@@ -315,8 +332,10 @@ window.jQuery(function ($) {
 
 					for (var property in ranges[selector]) {
 						var range = ranges[selector][property];
-						var value = calculateValue(range, run);
-						$el.css(property, range[2].replace('%f', value));
+						var values = [];
+						for (var i = 0; i < (range.length - 1) / 2; i++)
+							values[i] = calculateValue(range.slice(i * 2, i * 2 + 2), run);
+						$el.css(property, vsprintf(range[range.length - 1], values));
 					}
 				}
 			});
