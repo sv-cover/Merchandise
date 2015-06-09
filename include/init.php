@@ -19,7 +19,7 @@ class Product
 function get_products()
 {
 	$search_paths = array(
-		'/home/cover/bestuur/Website/Merchandise/products.json',
+		'/home/bestuur/bestuur/Website/Merchandise/products.json',
 		dirname(__FILE__) . '/../products.json'
 	);
 
