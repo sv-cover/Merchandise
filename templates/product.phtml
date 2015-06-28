@@ -1,8 +1,8 @@
 <div class="product-details">
 	<div class="product-pictures">
-		<img class="picture" src="images/<?=$product->images->small?>">
+		<img class="picture" src="images/products/<?=$product->images->small?>">
 		<?php if (isset($product->images->large)) foreach ($product->images->large as $image): ?>
-		<a href="images/<?=$image?>"><img class="picture-detail" src="images/<?=$image?>"></a>
+		<a href="images/products/<?=$image?>"><img class="picture-detail" src="images/products/<?=$image?>"></a>
 		<?php endforeach ?>
 	</div>
 	<h2 class="title"><?=$product->title ?></h2>
