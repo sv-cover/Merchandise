@@ -14,6 +14,7 @@
 		<dd><?= htmlspecialchars($value) ?></dd>
 		<?php endforeach ?>
 	</dl>
+	<?php if (!isset($product->stock) || $product->stock > 0): ?>
 	<form method="post" action="cart.php" class="add-to-cart-form">
 		<input type="hidden" name="action" value="add">
 		<input type="hidden" name="product" value="<?=$product->id?>">
@@ -32,4 +33,9 @@
 		<?php endif ?>
 		<button type="submit">Add to cart</button>
 	</form>
+	<?php else: ?>
+	<div class="add-to-cart-form">
+		<p>Currently not available. Sorry!</p>
+	</div>
+	<?php endif ?>
 </div>

@@ -72,6 +72,7 @@
 		}
 	},
 	"cover-mug": {
+		"stock": 0,
 		"title": "Cover mug (limited)",
 		"description": "Tea, cocktails, hot chocolate, there is really no reason why you shouldn't be drinking your favorite drink from this mug. It is large, the ear is large enough to drink hot beverages without burning your fingers off and it has a blackboard-like coating. Chalk included!",
 		"images": {
