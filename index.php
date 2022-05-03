@@ -2,7 +2,7 @@
 require 'include/init.php';
 require 'include/cart.php';
 
-$title = 'Merchandise';
+$title = 'Shop';
 
 $content = render_template('templates/products.phtml', array('products' => get_products()));
 

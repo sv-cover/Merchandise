@@ -126,10 +126,12 @@ function order_cart($personal_details)
 		. print_r($personal_details, true);
 
 	$headers = array(
-		'From: ' . $personal_details['email_address'],
-		'Cc: ' . $personal_details['email_address']);
+		'From: ' . FROM_EMAIL,
+		'Cc: ' . $personal_details['email_address'],
+		'Reply-To:' . $personal_details['email_address'],
+	);
 
-	mail('board@svcover.nl', 'New merchandise order', $mail, implode("\r\n", $headers));
+	mail(ADMIN_EMAIL, 'New merchandise order', $mail, implode("\r\n", $headers));
 
 	$_SESSION['cart'] = array();
 

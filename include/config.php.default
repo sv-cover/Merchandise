@@ -1,0 +1,5 @@
+<?php
+define('ADMIN_EMAIL', 'Board Cover <board@svcover.nl>');
+define('FROM_EMAIL', 'Cover Shop <noreply@svcover.nl>');
+
+define('PRODUCT_FILE', '/home/board/board/Website/Merchandise/products.json');

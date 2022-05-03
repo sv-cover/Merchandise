@@ -1,4 +1,8 @@
 <?php
+require_once 'include/config.php';
+
+if (!defined('PRODUCT_FILE'))
+	define('PRODUCT_FILE', dirname(__FILE__) . '/../products.json');
 
 class Product
 {
@@ -18,21 +22,7 @@ class Product
 
 function get_products()
 {
-	$search_paths = array(
-		'/home/bestuur/bestuur/Website/Merchandise/products.json',
-		dirname(__FILE__) . '/../products.json'
-	);
-
-	foreach ($search_paths as $path)
-	{
-		if (file_exists($path))
-		{
-			$product_file = $path;
-			break;
-		}
-	}
-
-	$json = file_get_contents($product_file);
+	$json = file_get_contents(PRODUCT_FILE);
 
 	if (!$json)
 		throw new Exception('Could not load products');
